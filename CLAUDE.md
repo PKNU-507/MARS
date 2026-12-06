@@ -151,7 +151,7 @@ push 후 `git status -sb` 가 `## main...origin/main` (ahead 없음)이면 성�
   Indoor UGV–UAV(`item-indoor`, Future Work) → Delta Robot(`item-r2`, Completed) → Pick & Place(`item-r3`, Completed).
   진행 중인 것 위, 끝난 것 아래.
 - 배지: Core·Ongoing = 기본 `bento-badge`(파란색), Completed = `bento-badge completed-badge`(회색 #555),
-  Future Work = `bento-badge future-work-badge`(점선 테두리). 아이콘은 하늘색 선화·검은 배경 2090×2032 PNG,
+  Future Work = `bento-badge future-work-badge`(실선 테두리, 배경 투명). 아이콘은 하늘색 선화·검은 배경 2090×2032 PNG,
   새로 그릴 때는 `_MARS\2_운영\홈페이지_개편\_src\make_icons.py`.
 - USV 카드는 개념 수준으로만 적는다(구체적인 편대 규칙은 공개하지 않는다).
 - ⚠️ **Target Controllability 카드 상세에 관련 논문 목록(게재 8 · 투고 중 5)이 따로 있다.** Publications의 해당 논문이
