@@ -142,9 +142,24 @@ git push origin main   # 인증창 뜨면 사용자에게 완료 요청
 push 후 `git status -sb` 가 `## main...origin/main` (ahead 없음)이면 성공. GitHub Pages 반영은 1~2분.
 
 ## 현재 페이지 구조 (참고)
-`#home`(Hero + Research Overview + Lab Overview) · `#research`(Bento 그리드 R1~R5) ·
+`#home`(Hero + Research Overview + Lab Overview) · `#research`(Bento 카드 6개) ·
 `#professor`(Profile / Career / Academic Activities / Research Grants / Patents) ·
 `#publications`(Major Papers + Under Review/Published/Conferences 탭) · `#contact`(Footer).
 
+### Research 카드와 Publications 표기 (2026-12-06 개편)
+- 카드 순서: Multi-Drone(`item-r1`, Core Project) → Multi-USV(`item-usv`, Ongoing) → Target Controllability(`item-tc`, Ongoing) →
+  Indoor UGV–UAV(`item-indoor`, Future Work) → Delta Robot(`item-r2`, Completed) → Pick & Place(`item-r3`, Completed).
+  진행 중인 것 위, 끝난 것 아래.
+- 배지: Core·Ongoing = 기본 `bento-badge`(파란색), Completed = `bento-badge completed-badge`(회색 #555),
+  Future Work = `bento-badge future-work-badge`(점선 테두리). 아이콘은 하늘색 선화·검은 배경 2090×2032 PNG,
+  새로 그릴 때는 `_MARS\2_운영\홈페이지_개편\_src\make_icons.py`.
+- USV 카드는 개념 수준으로만 적는다(구체적인 편대 규칙은 공개하지 않는다).
+- ⚠️ **Target Controllability 카드 상세에 관련 논문 목록(게재 8 · 투고 중 5)이 따로 있다.** Publications의 해당 논문이
+  게재·제목 변경·권호 갱신되면 이 목록도 같이 고친다.
+- Major Papers = JCR 상위 10% 저널 논문 한 칸, 최신순, 연도 뒤에 `<span class="jcr-badge jcr-inline">JCR Top x%</span>`.
+  Published Journals 탭도 CV에 JCR 값이 있는 논문에는 같은 배지를 붙인다(값은 CV `\textbf{- JCR: …}` 그대로).
+
 ## 최근 이력
+- 2026-12-06: 홈페이지 개편 — Research 카드 6개로 재구성(USV 편대·Target Controllability·실내 UGV–UAV 추가, Aerial Manipulator·Physical AI 삭제, Delta Robot Completed),
+  배지 색 체계, Major Papers 한 칸(JCR 연도 뒤 배지, AIMS 추가), Published Journals JCR 배지, Home 소개·진로(해양)·Members 문구.
 - 2026-06-14: 최신 CV 반영 — Under Review 5→8편, 데이터 5건 정정, Research Grants 신설, Patents 신설.
