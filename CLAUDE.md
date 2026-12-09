@@ -59,8 +59,8 @@
   다른 쪽 탭 상태가 초기화된다. 이 스코프를 절대 되돌리지 말 것.
 - 파일은 `files/` 에 둔다. **파일명에 버전을 붙인다** (`..._v1.pdf`, `..._v2.pdf` — 2026-09-02 변경).
   갱신하면 새 버전으로 올리고 **이전 PDF는 `git rm` 으로 지운다.** `index.html` 의 `href`·`download` 도 함께 바꾼다.
-  ※ **강의노트 책만 예외** — `Linear_Systems_on_Graphs.pdf` 고정명이며 책 세션(`_MARS\_Book\CLAUDE.md`)이 직접 배포한다.
-    이 PDF 는 **열기 비밀번호(AES-256)가 걸린 판**이다(2026-10-09). 비밀번호는 `_MARS\_Book\tools\.homepage_pdf_password` 에만 있고, 이 repo 에 절대 넣지 않는다.
+  ※ **강의노트 책만 예외** — `Linear_Systems_on_Graphs.pdf` 고정명이며 책 세션(`_MARS\Book\CLAUDE.md`)이 직접 배포한다.
+    이 PDF 는 **열기 비밀번호(AES-256)가 걸린 판**이다(2026-10-09). 비밀번호는 `_MARS\Book\tools\.homepage_pdf_password` 에만 있고, 이 repo 에 절대 넣지 않는다.
   ※ **CV도 예외** — `files/CV_Nam-Jin_Park.pdf` 고정명. Professor 탭 프로필 카드의 `Download CV` 버튼이
   가리키며, 단일 출처는 `_MARS\CV_Prof\CV_namjin.tex` 다. CV를 재컴파일했으면 이 파일로 덮어쓰고
   `.cv-updated` 날짜를 함께 고친다 (운영 허브 `_MARS\CLAUDE.md` 워크플로우 A 4번).
@@ -78,18 +78,18 @@
   항목 표시명은 `Homework #N Solutions`, 태그는 `Homework solutions`, 파일명은 `<과목접두>_HWn_Solution_vN.pdf`. 문제지 자체는 LMS 전용이라 올리지 않는다.
   ⚠️ **Quiz 풀이는 올리지 않는다** (2026-11-01 교수: "퀴즈 솔루션은 안 올릴 거임. HW 솔루션만"). Quiz #1 풀이도 이날 내렸다.
   다른 과목에 풀이가 생기면 같은 블록을 그 과목 탭에 복제한다 (i18n 키는 재사용).
-- 강의자료 원본은 `%OneDrive%\__강의\2학기\<과목폴더>\` 에 있다
+- 강의자료 원본은 `%OneDrive%\_Lecture\2026-2\<과목폴더>\` 에 있다
   (`선형대수학` · `선형시스템 (대학원)` · `응용로봇공학및설계`). 여기서 `files/` 로 복사해 쓴다.
 
 ### ⭐ 강의자료 배포 루틴 (2026-09-02 확립)
 
 과목별로 **별도 세션**이 자료를 만들고, **이 세션이 배포**한다. 접점은 학기 폴더의
-**`%OneDrive%\__강의\2학기\홈페이지_배포이력.md`** 하나다 (3개 과목 통합).
+**`%OneDrive%\_Lecture\2026-2\홈페이지_배포이력.md`** 하나다 (3개 과목 통합).
 
 - **과목 세션**: **이미 배포된** 자료를 고칠 때만 `_v2`, `_v3` … 를 붙인다(이전 판 보존).
   아직 배포 전인 자료는 몇 번을 고치든 **같은 파일명에 덮어쓴다** — 버전 번호는 "밖에 나간 판"을 센다.
   이력 표는 건드리지 않고, 필요하면 그 파일의 `배포 대기` 절에 적어 둔다.
-  ※ 선형시스템 **강의노트 책**은 예외 — 책 세션(`_MARS\_Book\CLAUDE.md`)이 직접 배포한다.
+  ※ 선형시스템 **강의노트 책**은 예외 — 책 세션(`_MARS\Book\CLAUDE.md`)이 직접 배포한다.
 - **이 세션**: "강의자료 커밋해줘" 를 받으면 아래 순서로 처리한다.
 
 1. 위 `홈페이지_배포이력.md` (통합본)를 읽는다.
@@ -104,7 +104,7 @@
 
 > 7번을 빼먹으면 다음 배포 때 대조가 어긋난다. 커밋과 이력 기록은 한 세트다.
 
-> 4~7 과 라이브 확인은 `__강의\2학기\_tools\deploy_lecture.py` 가 한 번에 한다 (여러 건 = 커밋 하나, 신규는 `--old -`,
+> 4~7 과 라이브 확인은 `_Lecture\_tools\deploy_lecture.py` 가 한 번에 한다 (여러 건 = 커밋 하나, 신규는 `--old -`,
 > `--dry-run` 미리보기, 커밋 전 `href="files/…"` 링크 무결성 검사, `--title` ↔ `material-name` 일치 검사, 중단 뒤 `--resume`,
 > 메모 content_id 가 낡았을 때 `--trust-file`). 검증은 전부 쓰기 전에 끝나고, 이력 기록은 push 앞에 한다.
 > 사용법은 `홈페이지_배포이력.md` 끝의 「갱신할 때 같이 고칠 곳」.
@@ -152,7 +152,7 @@ push 후 `git status -sb` 가 `## main...origin/main` (ahead 없음)이면 성�
   진행 중인 것 위, 끝난 것 아래.
 - 배지: Core·Ongoing = 기본 `bento-badge`(파란색), Completed = `bento-badge completed-badge`(회색 #555),
   Future Work = `bento-badge future-work-badge`(실선 테두리, 배경 투명). 아이콘은 하늘색 선화·검은 배경 2090×2032 PNG,
-  새로 그릴 때는 `_MARS\2_운영\홈페이지_개편\_src\make_icons.py`.
+  새로 그릴 때는 `_MARS\2_Operation\홈페이지_개편\_src\make_icons.py`.
 - USV 카드는 개념 수준으로만 적는다(구체적인 편대 규칙은 공개하지 않는다).
 - ⚠️ **Target Controllability 카드 상세에 관련 논문 목록(게재 8 · 투고 중 5)이 따로 있다.** Publications의 해당 논문이
   게재·제목 변경·권호 갱신되면 이 목록도 같이 고친다.
