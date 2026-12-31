@@ -25,13 +25,24 @@
     function navigateToSection(targetId, fromHistory = false) {
         if (targetId === '#contact') return; // Let default scroll handle contact
 
-        const targetSection = document.querySelector(targetId);
+        let targetSection = document.querySelector(targetId);
+        if (!targetSection) return;
+
+        // Sub-page (sub-tab) inside a page section, e.g. #capstone in #research or #professor in #members:
+        // show the parent page section and open that sub-page. A parent opened directly shows its first sub-page.
+        let subPage = null;
+        if (targetSection.classList.contains('sub-page')) {
+            subPage = targetSection;
+            targetSection = subPage.closest('.page-section');
+        }
         if (!targetSection || !targetSection.classList.contains('page-section')) return;
+        const pageId = '#' + targetSection.id;
+        showSubPage(subPage || targetSection.querySelector('.sub-page'));
 
         // Update nav links active state
         navItems.forEach(nav => {
             nav.classList.remove('active');
-            if (nav.getAttribute('href') === targetId) {
+            if (nav.getAttribute('href') === pageId) {
                 nav.classList.add('active');
             }
         });
@@ -78,6 +89,19 @@
         }
     }
 
+    // Sub-pages (sub-tabs under a main tab): only one .sub-page of a page section is shown at a time
+    function showSubPage(subPage) {
+        if (!subPage) return;
+        const scope = subPage.closest('.page-section');
+        scope.querySelectorAll('.sub-page').forEach(el => {
+            el.style.display = (el === subPage) ? 'block' : 'none';
+            if (el !== subPage) el.querySelectorAll('video').forEach(v => v.pause());
+        });
+        scope.querySelectorAll('.sub-tab-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-target') === '#' + subPage.id);
+        });
+    }
+
     // Handle browser Back/Forward (popstate)
     window.addEventListener('popstate', () => {
         const hash = window.location.hash || '#home';
@@ -88,7 +112,8 @@
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
-            if (targetId !== '#contact' && document.querySelector(targetId)?.classList.contains('page-section')) {
+            const target = document.querySelector(targetId);
+            if (targetId !== '#contact' && (target?.classList.contains('page-section') || target?.classList.contains('sub-page'))) {
                 e.preventDefault();
                 navigateToSection(targetId);
             }

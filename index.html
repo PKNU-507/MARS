@@ -44,6 +44,40 @@
         .lang-btn:hover { color: #fff; }
         .lang-btn.active { background: var(--primary-color, #3b82f6); color: #fff; }
         @media (max-width: 900px) { .lang-switch { margin-left: auto; margin-right: 12px; } }
+        /* 메뉴 줄(2026-12-31): 메뉴 7개가 좁은 데스크톱 폭에서도 한 줄에 들어가게 줄인다.
+           styles.css의 규칙이 모두 :root { } 안에 있어, 여기서도 :root를 붙여야 이긴다. 768px 이하는 햄버거 메뉴 */
+        :root .logo { white-space: nowrap; }
+        @media (min-width: 769px) and (max-width: 980px) { :root .nav-links { gap: 20px; } }
+        @media (min-width: 769px) and (max-width: 900px) { :root .nav-links { gap: 13px; } :root .nav-links li a { font-size: 0.9rem; }
+            :root .logo { font-size: 1.5rem; } .lang-switch { margin-left: 10px; margin-right: 0; } }
+        @media (min-width: 769px) and (max-width: 830px) { :root .nav-links { gap: 9px; } :root .nav-links li a { font-size: 0.84rem; }
+            :root .logo { font-size: 1.3rem; letter-spacing: 0; } }
+        @media (max-width: 768px) { :root .nav-links { gap: 20px; } :root .nav-links.active { max-height: 480px; } }
+        /* 서브탭 줄(Research: Projects, Capstone. Members: Professor, Students) */
+        :root .sub-tabs { flex-wrap: wrap; margin-top: -8px; margin-bottom: 36px; }
+        /* 주소(#capstone 등)로 바로 열 때 브라우저가 서브페이지의 머리로 스크롤해 제목과 서브탭이 가려지는 것을 막는다 */
+        :root .sub-page { scroll-margin-top: 100vh; }
+        @media (max-width: 480px) { :root .sub-tabs { gap: 10px; } :root .sub-tabs .tab-btn { padding: 9px 20px; font-size: 0.9rem; } }
+    </style>
+    <style id="award-style">
+        /* 수상 표시(2026-12-31): Capstone 카드의 금색 알약, Members 팀 카드의 Award 줄, News의 수상 소식.
+           styles.css의 규칙이 :root { } 안에 있어 :root를 붙인다 */
+        :root .cap-award { display: inline-flex; align-items: center; gap: 9px; padding: 4px 16px 4px 5px; border-radius: 999px;
+            border: 1.5px solid rgba(255, 200, 70, 0.8); background: rgba(255, 190, 40, 0.10); color: #ffe08a;
+            font-size: 0.82rem; font-weight: 500; line-height: 1.35; word-break: keep-all; box-shadow: 0 0 16px rgba(255, 190, 40, 0.28); }
+        :root .cap-award strong, :root .team-award strong { color: #ffd24d; font-weight: 800; }
+        :root .award-chip { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+            border-radius: 50%; background: linear-gradient(135deg, #ffe08a, #ffb020); color: #2a1c00; font-size: 0.78rem; }
+        :root .team-label.team-award-label { color: #ffd24d; }
+        :root .team-names.team-award { opacity: 1; color: #ffe08a; font-weight: 500; }
+        :root .timeline-content.news-award { border: 1.5px solid rgba(255, 200, 70, 0.75); box-shadow: 0 0 26px rgba(255, 190, 40, 0.22); }
+        :root .news-award-tag { display: inline-flex; align-items: center; gap: 7px; padding: 4px 13px; border-radius: 999px; margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffe08a, #ffb020); color: #2a1c00; font: 800 0.74rem/1.4 'Outfit', sans-serif; letter-spacing: 0.08em; }
+        :root .news-award .timeline-title { font-size: 1.22rem; word-break: keep-all; }
+        :root .news-award .timeline-desc { word-break: keep-all; }
+        :root .news-award .timeline-title strong { color: #ffd24d; }
+        :root .news-link { display: inline-block; margin-top: 12px; color: #ffd24d; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+        :root .news-link:hover { text-decoration: underline; }
     </style>
 </head>
 
@@ -61,7 +95,6 @@
                 <li><a href="#home" class="active">Overview</a></li>
                 <li><a href="#news">News</a></li>
                 <li><a href="#research">Research</a></li>
-                <li><a href="#professor">Professor</a></li>
                 <li><a href="#members">Members</a></li>
                 <li><a href="#publications">Publications</a></li>
                 <li><a href="#lecture">Lecture</a></li>
@@ -228,14 +261,33 @@
         </section>
     </div>
 
-    <!-- Research Section -->
+    <!-- Research Section (서브탭: Projects, Capstone) -->
     <section id="research" class="section page-section hidden-page">
+        <style>
+            /* Capstone 탭 (2026-12-31). 카드와 상세는 Research의 bento 클래스를 그대로 쓴다 */
+            .cap-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 15px; }
+            .cap-badges .bento-badge { margin-bottom: 0; text-transform: none; }
+            .cap-badges .cap-term { background: transparent; border: 1.5px solid #4da3ff; color: #8cc4ff;
+                padding: 4.5px 14.5px; box-shadow: none; letter-spacing: 0.04em; }
+            #capstone .bento-content h3, #capstone .topic-intro-text, #capstone .sub-topic-desc,
+            #capstone .bento-highlight-box, #capstone .disclaimer-box { word-break: keep-all; }
+            .cap-note { display: block; margin-top: 8px; font-size: 0.88rem; color: var(--text-muted); }
+            .cap-caption { color: var(--text-muted); font-size: 0.95rem; margin-top: 10px; word-break: keep-all; }
+        </style>
         <div class="section-container">
             <div class="section-header">
                 <h2 class="section-title">Research</h2>
                 <div class="underline"></div>
             </div>
 
+            <!-- 서브탭(2026-12-31): 버튼은 navigateToSection('#id')로 이 섹션의 .sub-page 하나만 보인다(script.js의 showSubPage). 주소 #id로 바로 열 수도 있다 -->
+            <div class="publications-tabs sub-tabs">
+                <button class="tab-btn sub-tab-btn active" data-target="#projects" onclick="navigateToSection('#projects')">Projects</button>
+                <button class="tab-btn sub-tab-btn" data-target="#capstone" onclick="navigateToSection('#capstone')">Capstone</button>
+            </div>
+
+            <!-- ===== Projects (서브탭 #projects) ===== -->
+            <div id="projects" class="sub-page">
             <!-- Pre-MARS Lab Research Disclaimer -->
             <div class="disclaimer-wrapper">
                 <div class="disclaimer-box" data-i18n="disclaimer">
@@ -614,16 +666,270 @@
                 </div>
 
             </div>
+            </div>
+
+            <!-- ===== Capstone (서브탭 #capstone) ===== -->
+            <div id="capstone" class="sub-page" style="display: none;">
+            <div class="disclaimer-wrapper">
+                <div class="disclaimer-box" data-i18n="capstone_note">
+                    <i class="fas fa-info-circle disclaimer-icon"></i>
+                    MARS Lab이 지도한 캡스톤디자인 팀이 2026년 2학기에 완성한 작품입니다.
+                </div>
+            </div>
+
+            <div class="bento-grid">
+
+                <!-- C1: J.A.T (Active Pin Jig) -->
+                <div class="bento-wrapper bento-wide" id="item-cap-jat">
+                    <div class="bento-item" onclick="toggleDetails('item-cap-jat')">
+                        <img src="images/icon_capstone_pinjig.png" class="bento-media" alt="Active Pin Jig">
+                        <div class="bento-overlay"></div>
+                        <div class="bento-content">
+                            <div class="cap-badges">
+                                <span class="bento-badge">Team J.A.T</span>
+                                <span class="bento-badge cap-term">2026-2</span>
+                                <span class="cap-award"><span class="award-chip"><i class="fas fa-trophy"></i></span><span data-i18n="jat_award"><strong>대상</strong> (교육부장관상) · 2026 WE-MEET 프로젝트 통합 경진대회</span></span>
+                            </div>
+                            <h3 data-i18n="cap_jat_title">분산 협조 제어 기반 능동형 핀지그</h3>
+                            <p data-i18n="cap_jat_card">선박 곡블록을 받치는 핀의 높이와 하중을 스스로 맞추고, 중앙 제어기가 끊겨도 작업을 잇는 5핀 능동 핀지그</p>
+                            <div class="bento-action"><span class="action-text">View Details</span> <i
+                                    class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="bento-details">
+                        <div class="details-inner glass-panel">
+                            <div class="topic-intro mb-4">
+                                <p class="topic-intro-text" data-i18n="cap_jat_intro">
+                                    <span class="topic-intro-title">곡블록을 받치는 핀의 높이 조정과 하중 균등화를 자동화하고, 제어기에 장애가 생겨도 작업을 잇는 다개체 능동 핀지그</span>
+                                    핀지그(pin jig)는 선박 곡블록의 형상에 맞추어 여러 핀의 높이를 조정하고, 조립과 용접을 하는 동안 블록을 받치는 장치입니다. 수동식 핀지그는 핀마다 걸리는 하중을 잴 수 없어 하중이 한쪽으로 몰리거나 핀이 뜨는 것을 알기 어렵고, 높이를 다시 맞추려면 작업자가 블록 아래로 들어가야 합니다.<br><br>
+                                    J.A.T 팀은 이 문제를 축소 모형으로 다루었습니다. 핀 5개가 저마다 로드셀, 스텝모터, 리드스크루, 제어기(ESP32)를 갖고 CAN 버스로 연결되어, 지정한 높이와 기울기로 곡면 시험체를 받치고 핀별 하중을 실시간으로 재어 고르게 나눕니다. 평상시에는 중앙 제어기(Raspberry Pi 5)가 모든 핀의 목표를 계산하는 <strong class="accent-text">중앙형</strong>으로 움직입니다. 중앙 제어기와의 통신이 끊기면 핀이 모두 멈추고, 작업자의 승인을 받아 <strong class="accent-text">분산형</strong>으로 전환합니다. 분산형에서는 각 핀이 이웃 핀의 값만으로 <strong class="accent-text">평균 합의(average consensus)</strong>를 계산하여 전체 무게와 무게중심을 추정하고 자기 높이를 스스로 정합니다.
+                                </p>
+                                <div class="bento-highlight-box" data-i18n="cap_jat_highlight">
+                                    통신 차단 시험에서 분산형으로 전환한 <strong class="accent-text">32회 모두</strong> 목표 자세 도달 | 고정 시 핀 하중 편차율 <strong
+                                        class="accent-text">4.3~6.2%</strong> | CAD 형상 사용 시 고정 시간 <strong class="accent-text">11~24%</strong> 단축
+                                    <span class="cap-note">220 mm 정사각형에 핀 5개를 놓은 축소 모형과 1.54 kg 시험체로 얻은 결과입니다.</span>
+                                </div>
+                            </div>
+
+                            <!-- C1_1. Hardware -->
+                            <div class="sub-topic mb-4 pl-4 sub-topic-border">
+                                <h4 class="sub-topic-title">Hardware</h4>
+                                <p class="sub-topic-desc" data-i18n="cap_jat_hw">
+                                    핀 모듈 5개는 부품과 펌웨어가 모두 같습니다. 막대형 로드셀(1 kg)로 핀에 걸리는 하중을 재고, 스텝모터와 리드스크루로 핀을 올리고 내립니다(승강 범위 0~26.2 mm). 리드스크루가 스스로 잠기므로 전원이 끊겨도 높이가 유지됩니다.
+                                </p>
+                                <div class="media-row flex-row-wrap">
+                                    <div class="media-container text-center flex-1-min-300">
+                                        <img src="images/capstone_jat_hardware.png" width="774" height="544" alt="Five-pin active pin jig and pin module"
+                                            class="content-media bg-white" loading="lazy">
+                                        <p class="cap-caption" data-i18n="cap_jat_cap_hw">(a) 5핀 능동 핀지그, (b) 핀 모듈의 구성</p>
+                                    </div>
+                                    <div class="media-container text-center flex-1-min-300">
+                                        <video class="content-media" width="1920" height="1080" controls loop muted preload="metadata"
+                                            poster="images/capstone_jat_assembly_poster.jpg">
+                                            <source src="videos/capstone_jat_assembly.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                        <p class="cap-caption" data-i18n="cap_jat_cap_asm">핀 모듈의 조립 순서 (CAD)</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- C1_2. Operating Sequence -->
+                            <div class="sub-topic mb-4 pl-4 sub-topic-border">
+                                <h4 class="sub-topic-title">Operating Sequence</h4>
+                                <p class="sub-topic-desc" data-i18n="cap_jat_seq">
+                                    형상 설정, 동시 접근, 접촉 확인, 하중 보정, 고정과 감시의 다섯 단계로 움직입니다. 시험체의 형상은 치수나 CAD 파일로 넣고, 형상 정보가 없으면 핀이 직접 닿아 보며 아랫면의 형상을 찾습니다.
+                                </p>
+                                <div class="media-container text-center">
+                                    <img src="images/capstone_jat_sequence.png" width="2000" height="528" alt="Operating sequence of the active pin jig"
+                                        class="content-media bg-white" loading="lazy">
+                                </div>
+                            </div>
+
+                            <!-- C1_3. Operator Interface -->
+                            <div class="sub-topic mb-4 pl-4 sub-topic-border">
+                                <h4 class="sub-topic-title">Operator Interface</h4>
+                                <p class="sub-topic-desc" data-i18n="cap_jat_gui">
+                                    작업자는 태블릿이나 노트북의 브라우저로 접속하여 핀의 높이와 하중을 2D와 3D 화면으로 보고, 목표 자세를 넣고, 분산형 전환을 승인합니다.
+                                </p>
+                                <div class="media-row flex-row-wrap">
+                                    <div class="media-container text-center flex-1-min-300">
+                                        <img src="images/capstone_jat_gui_2d.png" width="820" height="582" alt="2D control view" class="content-media"
+                                            loading="lazy">
+                                        <p class="cap-caption" data-i18n="cap_jat_cap_2d">2D 조작 화면 (분산형: 이웃 핀과만 값을 주고받음)</p>
+                                    </div>
+                                    <div class="media-container text-center flex-1-min-300">
+                                        <img src="images/capstone_jat_gui_3d.png" width="820" height="582" alt="3D view" class="content-media"
+                                            loading="lazy">
+                                        <p class="cap-caption" data-i18n="cap_jat_cap_3d">3D 보기 (목표면과 핀별 높이, 하중)</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- C1_4. Experimental Results -->
+                            <div class="sub-topic mb-4 pl-4 sub-topic-border">
+                                <h4 class="sub-topic-title">Experimental Results</h4>
+                                <p class="sub-topic-desc" data-i18n="cap_jat_res">
+                                    자세 지정(좌우 3°)과 하중 균등화의 두 운용 모드를 중앙형과 분산형으로, CAD 형상 정보가 있을 때와 없을 때로 나누어 조건마다 10회씩 시험했습니다.
+                                </p>
+                                <div class="media-container text-center">
+                                    <img src="images/capstone_jat_results.png" width="892" height="546" alt="Experimental results: time to lock, pose error, load deviation"
+                                        class="content-media bg-white" loading="lazy">
+                                </div>
+                            </div>
+
+                            <!-- C1_5. Demonstration -->
+                            <div class="sub-topic pl-4 sub-topic-border">
+                                <h4 class="sub-topic-title">Demonstration</h4>
+                                <p class="sub-topic-desc" data-i18n="cap_jat_demo">
+                                    형상 탐색 지지, 각도 조정, 중앙형에서 분산형으로의 자동 전환을 차례로 보인 시연 영상입니다.
+                                </p>
+                                <div class="media-container text-center">
+                                    <video class="content-media" width="1280" height="720" controls muted preload="metadata">
+                                        <source src="videos/capstone_jat_demo.mp4" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C2: Pin Point (UWB Safety Management) -->
+                <div class="bento-wrapper bento-wide" id="item-cap-pp">
+                    <div class="bento-item" onclick="toggleDetails('item-cap-pp')">
+                        <img src="images/icon_capstone_uwb.png" class="bento-media" alt="UWB-Based Safety Management">
+                        <div class="bento-overlay"></div>
+                        <div class="bento-content">
+                            <div class="cap-badges">
+                                <span class="bento-badge">Team Pin Point</span>
+                                <span class="bento-badge cap-term">2026-2</span>
+                                <span class="cap-award"><span class="award-chip"><i class="fas fa-trophy"></i></span><span data-i18n="pp_award"><strong>대상</strong> (대표이사상) · 삼성중공업 연계 캡스톤디자인 경진대회</span></span>
+                            </div>
+                            <h3 data-i18n="cap_pp_title">UWB 기반 지능형 안전 관리 시스템</h3>
+                            <p data-i18n="cap_pp_card">UWB 실내 측위로 작업자의 위치를 실시간으로 추적하고, 위험구역에 허가 없이 들어오면 바로 경보하는 안전 관제 시스템</p>
+                            <div class="bento-action"><span class="action-text">View Details</span> <i
+                                    class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="bento-details">
+                        <div class="details-inner glass-panel">
+                            <div class="topic-intro mb-4">
+                                <p class="topic-intro-text" data-i18n="cap_pp_intro">
+                                    <span class="topic-intro-title">UWB 실내 측위로 작업자의 위치를 실시간으로 추적하고 위험구역의 미허가 진입을 경보하는 안전 관제 시스템</span>
+                                    조선소의 작업 공간은 철판 구조물과 좁은 통로 때문에 눈으로 살피기 어려운 사각지대가 많고, 용접이나 크레인 작업 구역을 늘 지켜볼 인력도 부족합니다. 위성 신호가 닿지 않는 실내에서는 GPS를 쓸 수 없고, Wi-Fi나 블루투스의 신호 세기로 거리를 어림하는 방식은 장애물에 따라 오차가 커집니다.<br><br>
+                                    Pin Point 팀은 신호가 오가는 시간으로 거리를 재는 <strong class="accent-text">UWB(초광대역)</strong> 측위를 사용했습니다. 벽에 고정한 앵커와 작업자의 안전모에 단 태그가 거리를 재고, 태그가 자기 위치를 0.1초마다 계산합니다. 서버는 받은 위치를 걸러 낸 뒤 작업자가 위험구역에 들어왔는지를 판정하고, 관제 앱은 그 결과를 지도에 바로 보여 줍니다. 허가받지 않은 작업자가 위험구역에 들어오면 배너, 사이렌, 진동으로 관리자에게 알립니다.
+                                </p>
+                                <div class="bento-highlight-box" data-i18n="cap_pp_highlight">
+                                    필터 통과율 <strong class="accent-text">90.4%</strong> | 태그당 유효 위치 갱신 <strong class="accent-text">초당 9회</strong> | 최대 수신 공백 <strong
+                                        class="accent-text">2.2초</strong>
+                                    <span class="cap-note">복도와 방으로 이루어진 시험 공간에서 앵커 10개와 태그 2개로 5분 동안 받은 위치 5,978건의 결과입니다.</span>
+                                </div>
+                            </div>
+
+                            <!-- C2_1. System Architecture -->
+                            <div class="sub-topic mb-4 pl-4 sub-topic-border">
+                                <h4 class="sub-topic-title">System Architecture</h4>
+                                <p class="sub-topic-desc" data-i18n="cap_pp_sys">
+                                    작업자가 착용한 태그, 벽에 고정한 앵커 10개, 태그의 위치를 받아 서버로 넘기는 리스너, Python 서버, Flutter로 만든 관제 앱(Android, 웹)으로 이루어집니다. UWB 모듈은 Qorvo DWM1001-DEV를 사용했고, 위치는 태그 안의 측위 펌웨어가 양방향 거리 측정(DS-TWR)과 삼변측량으로 계산합니다.
+                                </p>
+                                <div class="media-container text-center">
+                                    <img src="images/capstone_pp_system.png" width="2702" height="570" alt="System architecture: tag, anchors, listener, server, monitoring app"
+                                        class="content-media" loading="lazy">
+                                </div>
+                            </div>
+
+                            <!-- C2_2. Geofencing & Monitoring App -->
+                            <div class="sub-topic mb-4 pl-4 sub-topic-border">
+                                <h4 class="sub-topic-title">Geofencing &amp; Monitoring App</h4>
+                                <p class="sub-topic-desc" data-i18n="cap_pp_alg">
+                                    서버는 받은 좌표를 여섯 단계로 거릅니다. 계산에 실패한 값, 품질이 낮은 값, 지도 밖의 값, 3.5 m/s를 넘는 속도로 움직인 값을 버리고, 경계 보정과 이동평균으로 좌표를 다듬습니다. 위험구역은 중심에서 0.7 m 안으로 들어오면 진입, 0.9 m 밖으로 나가면 퇴장으로 판정하여 경계 근처에서 경보가 되풀이되지 않게 했고, 구역마다 허가 작업자 목록을 두어 허가받지 않은 진입만 위험 경보로 알립니다.<br><br>
+                                    관제 앱은 실시간 위치 표시, 미허가 진입 경보, 출입과 조치 기록, 이동 경로 재생, 현장 설정 변경 기능을 제공합니다.
+                                </p>
+                                <div class="media-row flex-row-wrap">
+                                    <div class="media-container text-center flex-1-min-300">
+                                        <img src="images/capstone_pp_env.png" width="798" height="1022" alt="Test space and anchor layout" class="content-media"
+                                            loading="lazy">
+                                        <p class="cap-caption" data-i18n="cap_pp_cap_env">시험 공간과 앵커 배치</p>
+                                    </div>
+                                    <div class="media-container text-center flex-1-min-300">
+                                        <img src="images/capstone_pp_geofence.png" width="913" height="913" alt="Hazard zone decision with hysteresis"
+                                            class="content-media" loading="lazy">
+                                        <p class="cap-caption" data-i18n="cap_pp_cap_geo">위험구역 판정 (진입 0.7 m, 퇴장 0.9 m)</p>
+                                    </div>
+                                    <div class="media-container text-center flex-1-min-300">
+                                        <img src="images/capstone_pp_app.png" width="964" height="999" alt="Monitoring app: real-time map and access log"
+                                            class="content-media" loading="lazy">
+                                        <p class="cap-caption" data-i18n="cap_pp_cap_app">관제 앱: 실시간 지도와 출입 기록</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- C2_3. Demonstration -->
+                            <div class="sub-topic pl-4 sub-topic-border">
+                                <h4 class="sub-topic-title">Demonstration</h4>
+                                <p class="sub-topic-desc" data-i18n="cap_pp_demo">
+                                    태그를 단 안전모를 쓴 작업자가 복도와 방을 오가는 모습과, 그동안 관제 앱에 나타나는 실시간 위치, 미허가 진입 경보, 위험구역 설정, 출입 기록, 이동 경로 재생을 차례로 보인 시연 영상입니다.
+                                </p>
+                                <div class="media-container text-center">
+                                    <video class="content-media" width="1280" height="720" controls muted preload="metadata">
+                                        <source src="videos/capstone_pp_demo.mp4" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            </div>
+        </div>
     </section>
 
-    <!-- Professor Section -->
-    <section id="professor" class="section page-section hidden-page">
+    <!-- Members Section (서브탭: Professor, Students) -->
+    <style>
+        /* ===== Members (Style 3 — photo card, photo left) ===== */
+        .member-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(370px, 1fr)); gap: 18px; margin-top: 20px; }
+        .member-card { display: flex; flex-direction: row; align-items: center; gap: 24px; padding: 22px; border-radius: 16px; }
+        .member-photo { width: 120px; height: 120px; border-radius: 16px; flex: none; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; font-size: 40px;
+            color: rgba(255, 255, 255, 0.3); background: linear-gradient(135deg, #2b3140, #171b24); }
+        .member-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .member-name { font-family: 'Outfit', sans-serif; font-size: 1.06rem; color: #fff; }
+        .member-kor { opacity: 0.5; font-size: 0.8rem; margin-left: 6px; }
+        .member-role { font-weight: 600; font-size: 0.88rem; margin-top: 2px; }
+        .member-major { opacity: 0.82; font-size: 0.84rem; margin-top: 2px; }
+        .member-desc { opacity: 0.82; font-size: 0.84rem; line-height: 1.5; margin-top: 6px; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; margin-top: 20px; }
+        .team-name { font-family: 'Outfit', sans-serif; font-size: 1.12rem; color: #fff; margin-bottom: 12px; }
+        .team-term { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; color: var(--primary-color);
+            border: 1px solid var(--primary-color); border-radius: 6px; padding: 3px 10px; margin-left: 12px;
+            vertical-align: middle; white-space: nowrap; }
+        .team-row { display: flex; align-items: baseline; gap: 14px; margin-top: 6px; }
+        .team-label { flex: none; width: 96px; font-weight: 600; font-size: 0.84rem; }
+        .team-names { opacity: 0.88; font-size: 0.92rem; line-height: 1.6; word-break: keep-all; }
+        .team-names.team-project { opacity: 1; color: #fff; font-weight: 500; }
+        .member-recruit { opacity: 0.4; font-size: 0.9rem; margin: 8px 0 4px; }
+        @media (max-width: 480px) { .member-grid { grid-template-columns: 1fr; } }
+    </style>
+    <section id="members" class="section page-section hidden-page">
         <div class="section-container">
             <div class="section-header">
-                <h2 class="section-title">Professor</h2>
+                <h2 class="section-title">Members</h2>
                 <div class="underline"></div>
             </div>
 
+            <!-- 서브탭(2026-12-31): 버튼은 navigateToSection('#id')로 이 섹션의 .sub-page 하나만 보인다(script.js의 showSubPage). 주소 #id로 바로 열 수도 있다 -->
+            <div class="publications-tabs sub-tabs">
+                <button class="tab-btn sub-tab-btn active" data-target="#professor" onclick="navigateToSection('#professor')">Professor</button>
+                <button class="tab-btn sub-tab-btn" data-target="#students" onclick="navigateToSection('#students')">Students</button>
+            </div>
+
+            <!-- ===== Professor (서브탭 #professor) ===== -->
+            <div id="professor" class="sub-page">
             <div class="profile-container glass-panel">
                 <div class="profile-image-wrapper">
                     <img src="images/members/namjin_park.png" alt="Professor Nam-Jin Park" class="profile-img" loading="lazy">
@@ -899,33 +1205,10 @@
                     </div>
                 </div>
             </div>
-
-        </div>
-    </section>
-
-    <!-- Members Section -->
-    <style>
-        /* ===== Members (Style 3 — photo card, photo left) ===== */
-        .member-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(370px, 1fr)); gap: 18px; margin-top: 20px; }
-        .member-card { display: flex; flex-direction: row; align-items: center; gap: 24px; padding: 22px; border-radius: 16px; }
-        .member-photo { width: 120px; height: 120px; border-radius: 16px; flex: none; overflow: hidden;
-            display: flex; align-items: center; justify-content: center; font-size: 40px;
-            color: rgba(255, 255, 255, 0.3); background: linear-gradient(135deg, #2b3140, #171b24); }
-        .member-photo img { width: 100%; height: 100%; object-fit: cover; }
-        .member-name { font-family: 'Outfit', sans-serif; font-size: 1.06rem; color: #fff; }
-        .member-kor { opacity: 0.5; font-size: 0.8rem; margin-left: 6px; }
-        .member-role { font-weight: 600; font-size: 0.88rem; margin-top: 2px; }
-        .member-desc { opacity: 0.82; font-size: 0.84rem; line-height: 1.5; margin-top: 6px; }
-        .member-recruit { opacity: 0.4; font-size: 0.9rem; margin: 8px 0 4px; }
-        @media (max-width: 480px) { .member-grid { grid-template-columns: 1fr; } }
-    </style>
-    <section id="members" class="section page-section hidden-page">
-        <div class="section-container">
-            <div class="section-header">
-                <h2 class="section-title">Members</h2>
-                <div class="underline"></div>
             </div>
 
+            <!-- ===== Students (서브탭 #students) ===== -->
+            <div id="students" class="sub-page" style="display: none;">
             <div class="members-group">
                 <h3 class="subsection-title">Ph.D. Students</h3>
                 <p class="member-recruit">— Recruiting —</p>
@@ -953,6 +1236,7 @@
                         <div class="member-info">
                             <div><span class="member-name">Hyeon-Bo Sim</span><span class="member-kor">심현보</span></div>
                             <div class="member-role accent-text">Intern</div>
+                            <div class="member-major" data-i18n="major_cie">제어계측공학전공</div>
                             <div class="member-desc">Multi-Agent Systems · Indoor UGV/UAV</div>
                         </div>
                     </div>
@@ -961,6 +1245,7 @@
                         <div class="member-info">
                             <div><span class="member-name">Won-Jin Jang</span><span class="member-kor">장원진</span></div>
                             <div class="member-role accent-text">Intern</div>
+                            <div class="member-major" data-i18n="major_ee">전기공학전공</div>
                             <div class="member-desc">Multi-Agent Systems · Indoor UGV/UAV</div>
                         </div>
                     </div>
@@ -969,6 +1254,7 @@
                         <div class="member-info">
                             <div><span class="member-name">Jeong-Hyeon Lee</span><span class="member-kor">이정현</span></div>
                             <div class="member-role accent-text">Intern</div>
+                            <div class="member-major" data-i18n="major_cie">제어계측공학전공</div>
                             <div class="member-desc">Multi-Agent Systems · Indoor UGV/UAV</div>
                         </div>
                     </div>
@@ -977,10 +1263,32 @@
                         <div class="member-info">
                             <div><span class="member-name">Sung-Yun Song</span><span class="member-kor">송성윤</span></div>
                             <div class="member-role accent-text">Intern</div>
+                            <div class="member-major" data-i18n="major_ee">전기공학전공</div>
                             <div class="member-desc">System Integration · Image Processing</div>
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <div class="members-group mt-5">
+                <h3 class="subsection-title">Capstone Design Teams</h3>
+                <div class="team-grid">
+                    <div class="team-card glass-panel">
+                        <div class="team-name">J.A.T<span class="team-term">2026-2 / 2027-1</span></div>
+                        <div class="team-row"><span class="team-label accent-text">Project</span><span class="team-names team-project" data-i18n="cap_jat_title">분산 협조 제어 기반 능동형 핀지그</span></div>
+                        <div class="team-row"><span class="team-label team-award-label"><i class="fas fa-trophy"></i> Award</span><span class="team-names team-award" data-i18n="jat_award"><strong>대상</strong> (교육부장관상) · 2026 WE-MEET 프로젝트 통합 경진대회</span></div>
+                        <div class="team-row"><span class="team-label accent-text">Team Leader</span><span class="team-names">이겸수</span></div>
+                        <div class="team-row"><span class="team-label accent-text">Members</span><span class="team-names">김도형&nbsp;· 변인수&nbsp;· 염지호&nbsp;· 김민지</span></div>
+                    </div>
+                    <div class="team-card glass-panel">
+                        <div class="team-name">Pin Point<span class="team-term">2026-2 / 2027-1</span></div>
+                        <div class="team-row"><span class="team-label accent-text">Project</span><span class="team-names team-project" data-i18n="cap_pp_title">UWB 기반 지능형 안전 관리 시스템</span></div>
+                        <div class="team-row"><span class="team-label team-award-label"><i class="fas fa-trophy"></i> Award</span><span class="team-names team-award" data-i18n="pp_award"><strong>대상</strong> (대표이사상) · 삼성중공업 연계 캡스톤디자인 경진대회</span></div>
+                        <div class="team-row"><span class="team-label accent-text">Team Leader</span><span class="team-names">최정완</span></div>
+                        <div class="team-row"><span class="team-label accent-text">Members</span><span class="team-names">정민&nbsp;· 박승민&nbsp;· 이상민&nbsp;· 유승원</span></div>
+                    </div>
+                </div>
+            </div>
             </div>
         </div>
     </section>
@@ -996,6 +1304,28 @@
                 <div class="underline"></div>
             </div>
             <div class="timeline mt-30">
+                <div class="timeline-item">
+                    <div class="timeline-date">2026. 12. 29.</div>
+                    <div class="timeline-content glass-panel news-award">
+                        <span class="news-award-tag"><i class="fas fa-trophy"></i> AWARD</span>
+                        <h4 class="timeline-title" data-i18n="news_wemeet_title">2026 WE-MEET 프로젝트 통합 경진대회 <strong>대상</strong> (교육부장관상)</h4>
+                        <p class="timeline-desc" data-i18n="news_wemeet_desc">MARS Lab이 지도한 캡스톤디자인 팀 <strong>J.A.T</strong>(팀장 <strong>이겸수</strong>)가
+                            「분산 협조 제어 기반 능동형 핀지그」로 <strong>2026 WE-MEET 프로젝트 통합 경진대회</strong>에서
+                            <strong>대상(교육부장관상)</strong>을 받았습니다.</p>
+                        <a class="news-link" href="#capstone" data-i18n="news_award_link">작품 보기 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2026. 12. 23.</div>
+                    <div class="timeline-content glass-panel news-award">
+                        <span class="news-award-tag"><i class="fas fa-trophy"></i> AWARD</span>
+                        <h4 class="timeline-title" data-i18n="news_samsung_title">삼성중공업 연계 캡스톤디자인 경진대회 <strong>대상</strong> (삼성중공업 대표이사상)</h4>
+                        <p class="timeline-desc" data-i18n="news_samsung_desc">MARS Lab이 지도한 캡스톤디자인 팀 <strong>Pin Point</strong>(팀장 <strong>최정완</strong>)가
+                            「UWB 기반 지능형 안전 관리 시스템」으로 <strong>2026학년도 2학기 삼성중공업 연계 캡스톤디자인 경진대회</strong>에서
+                            <strong>대상(삼성중공업 대표이사상)</strong>을 받았습니다.</p>
+                        <a class="news-link" href="#capstone" data-i18n="news_award_link">작품 보기 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
                 <div class="timeline-item">
                     <div class="timeline-date">2026. 09. 01.</div>
                     <div class="timeline-content glass-panel">
@@ -1070,7 +1400,7 @@
                     <span><strong>†</strong> : Corresponding author</span>
                 </div>
                 <div class="text-right mt-10 last-updated">
-                    Last updated: 2026. 12. 06.
+                    Last updated: 2026. 12. 31.
                 </div>
             </div>
 
@@ -1078,7 +1408,7 @@
                 <h3 class="subsection-title">Major Papers</h3>
                 <div class="paper-group glass-panel">
                     <div class="group-header">
-                        <h4>Papers in JCR Top 10% Journals</h4>
+                        <h4>JCR Top 10% Journals</h4>
                     </div>
                     <ul class="paper-list">
                         <li>K.-H. Lee* and <strong>N.-J. Park†</strong>, <a
@@ -1653,7 +1983,7 @@
     </footer>
 
     <!-- Custom Script -->
-    <script src="script.js?v=1.1" defer></script>
+    <script src="script.js?v=1.2" defer></script>
     <!-- i18n language toggle (KO default) -->
     <script>
     (function () {
@@ -1707,7 +2037,40 @@
   "usv_intro": `<span class="topic-intro-title">Multi-USV formation control for maintaining UUV localization accuracy (ongoing)</span>Underwater, GNSS signals are unavailable, so unmanned underwater vehicles (UUVs) estimate their position from acoustic ranging, and the localization error depends strongly on where the reference points are. This research uses multiple GNSS-equipped unmanned surface vehicles (USVs) as <strong class="accent-text">moving anchors</strong> and adapts the formation shape to the UUV's motion in real time, keeping the localization error below a prescribed level (<strong class="accent-text">localization-error-based adaptive formation control</strong>). It extends the lab's work on multi-agent formation control and cooperative localization to the marine environment.`,
   "tc_intro": `<span class="topic-intro-title">Target controllability theory for networked systems (ongoing)</span>Rather than controlling an entire large-scale network, this research uses graph theory to characterize the conditions and the <strong class="accent-text">minimum input placement</strong> needed to steer only a chosen subset of nodes (<strong class="accent-text">targets</strong>) to desired states. The scope extends to hierarchical directed acyclic graphs (HDAGs), matrix-weighted networks, and cluster consensus networks, and includes reducing the energy that target control requires. It builds on our results on strong structural controllability and the controllability of individual nodes published in IEEE TAC and JFI.`,
   "tc_pub_title": `Related Publications`,
-  "indoor_intro": `(Coming soon) Building an indoor testbed in which small ground robots (TurtleBot3, e-puck2) and micro drones (Crazyflie) cooperate as a heterogeneous ground-and-air team, forming formations and carrying out missions. The goal is to validate UWB-based indoor localization and distributed formation control on many real robots.`
+  "indoor_intro": `(Coming soon) Building an indoor testbed in which small ground robots (TurtleBot3, e-puck2) and micro drones (Crazyflie) cooperate as a heterogeneous ground-and-air team, forming formations and carrying out missions. The goal is to validate UWB-based indoor localization and distributed formation control on many real robots.`,
+  "major_cie": `Control &amp; Instrumentation Engineering`,
+  "major_ee": `Electrical Engineering`,
+  "capstone_note": `<i class="fas fa-info-circle disclaimer-icon"></i> Projects completed in Fall 2026 by the capstone design teams advised by MARS Lab.`,
+  "cap_jat_title": `Active Pin Jig Based on Distributed Cooperative Control`,
+  "cap_jat_card": `A five-pin active pin jig that sets pin heights and balances pin loads for curved ship blocks, and keeps working when the central controller is lost`,
+  "cap_jat_intro": `<span class="topic-intro-title">A multi-agent active pin jig that automates height setting and load equalization for curved blocks and continues to operate under controller failure</span>A pin jig supports a curved ship block during assembly and welding by adjusting the heights of many pins to the shape of the block. With a manual pin jig, the load on each pin cannot be measured, so load concentration and loss of contact are hard to detect, and workers have to go under the block to readjust the pins.<br><br>Team J.A.T addressed this problem with a scale model. Each of the five pins has its own load cell, stepper motor, lead screw, and controller (ESP32), and the pins are connected through a CAN bus. The jig supports a curved test object at a specified height and tilt, measures the load on every pin in real time, and distributes it evenly. In normal operation it runs in a <strong class="accent-text">centralized</strong> mode, where a central controller (Raspberry Pi 5) computes the targets of all pins. When communication with the central controller is lost, all pins stop and, after the operator's approval, switch to a <strong class="accent-text">distributed</strong> mode. In this mode each pin runs <strong class="accent-text">average consensus</strong> using only the values of its neighboring pins to estimate the total weight and the center of mass, and determines its own height.`,
+  "cap_jat_highlight": `Target pose reached in <strong class="accent-text">all 32 trials</strong> after switching to the distributed mode under communication loss | Pin load deviation at lock <strong class="accent-text">4.3 to 6.2%</strong> | Time to lock reduced by <strong class="accent-text">11 to 24%</strong> with CAD shape information<span class="cap-note">Results from a scale model with five pins on a 220 mm square and a 1.54 kg test object.</span>`,
+  "cap_jat_hw": `The five pin modules share the same parts and firmware. A bar-type load cell (1 kg) measures the load on the pin, and a stepper motor with a lead screw raises and lowers the pin (stroke 0 to 26.2 mm). The lead screw is self-locking, so the height is kept even when power is cut.`,
+  "cap_jat_cap_hw": `(a) Five-pin active pin jig, (b) components of a pin module`,
+  "cap_jat_cap_asm": `Assembly sequence of a pin module (CAD)`,
+  "cap_jat_seq": `The jig works in five steps: shape setup, simultaneous approach, contact check, load correction, and lock with monitoring. The shape of the object is given by its dimensions or a CAD file. Without shape information, the pins find the lower surface by touching it.`,
+  "cap_jat_gui": `The operator connects from a browser on a tablet or laptop to watch pin heights and loads in 2D and 3D views, enter a target pose, and approve the switch to the distributed mode.`,
+  "cap_jat_cap_2d": `2D control view (distributed mode: values exchanged with neighboring pins only)`,
+  "cap_jat_cap_3d": `3D view (target surface, pin heights and loads)`,
+  "cap_jat_res": `Two operating modes, pose setting (3° tilt) and load equalization, were tested ten times per condition, with centralized and distributed control and with and without CAD shape information.`,
+  "cap_jat_demo": `Demonstration of shape-search support, tilt adjustment, and automatic switching from centralized to distributed control.`,
+  "cap_pp_title": `UWB-Based Intelligent Safety Management System`,
+  "cap_pp_card": `A safety monitoring system that tracks workers in real time with UWB indoor localization and raises an alarm on unauthorized entry into hazard zones`,
+  "cap_pp_intro": `<span class="topic-intro-title">A safety monitoring system that tracks workers in real time with UWB indoor localization and raises an alarm on unauthorized entry into hazard zones</span>Work areas in a shipyard have many blind spots because of steel structures and narrow passages, and there are not enough people to watch welding and crane zones all the time. GPS does not work indoors, and methods that estimate distance from the signal strength of Wi-Fi or Bluetooth have large errors that vary with obstacles.<br><br>Team Pin Point used <strong class="accent-text">UWB (ultra-wideband)</strong> localization, which measures distance from the time of flight of a signal. Anchors fixed on the walls and tags attached to the workers' safety helmets measure distances, and each tag computes its own position every 0.1 s. The server filters the received positions and decides whether a worker has entered a hazard zone, and the monitoring app shows the result on a map immediately. When an unauthorized worker enters a hazard zone, the supervisor is alerted by a banner, a siren, and vibration.`,
+  "cap_pp_highlight": `Filter pass rate <strong class="accent-text">90.4%</strong> | <strong class="accent-text">9 valid position updates per second</strong> per tag | Longest reception gap <strong class="accent-text">2.2 s</strong><span class="cap-note">Results from 5,978 positions received over five minutes with ten anchors and two tags in a test space consisting of a corridor and a room.</span>`,
+  "cap_pp_sys": `The system consists of tags worn by workers, ten anchors fixed on the walls, a listener that receives tag positions and passes them to the server, a Python server, and a monitoring app built with Flutter (Android and web). The UWB modules are Qorvo DWM1001-DEV boards, and the positioning firmware in each tag computes the position by double-sided two-way ranging (DS-TWR) and trilateration.`,
+  "cap_pp_alg": `The server filters the received coordinates in six steps. It discards failed computations, low-quality values, points outside the map, and points that imply a speed above 3.5 m/s, and then refines the coordinates by boundary correction and a moving average. A worker is judged to have entered a hazard zone within 0.7 m of its center and to have left it beyond 0.9 m, so that alarms do not repeat near the boundary. Each zone has a list of authorized workers, and only unauthorized entries raise a hazard alarm.<br><br>The monitoring app provides real-time position display, unauthorized entry alarms, access and action logs, path replay, and on-site settings.`,
+  "cap_pp_cap_env": `Test space and anchor layout`,
+  "cap_pp_cap_geo": `Hazard zone decision (enter at 0.7 m, exit at 0.9 m)`,
+  "cap_pp_cap_app": `Monitoring app: real-time map and access log`,
+  "cap_pp_demo": `Demonstration showing workers wearing helmets with tags moving between the corridor and the room, followed by the monitoring app: real-time positions, an unauthorized entry alarm, hazard zone settings, the access log, and path replay.`,
+  "jat_award": `<strong>Grand Prize</strong> (Minister of Education Award) · 2026 WE-MEET Project Competition`,
+  "pp_award": `<strong>Grand Prize</strong> (CEO Award) · Samsung Heavy Industries Capstone Design Competition`,
+  "news_wemeet_title": `<strong>Grand Prize</strong> at the 2026 WE-MEET Project Competition (Minister of Education Award)`,
+  "news_wemeet_desc": `The capstone design team <strong>J.A.T</strong>, advised by MARS Lab, won the <strong>Grand Prize (Minister of Education Award)</strong> at the <strong>2026 WE-MEET Project Competition</strong> with its project, Active Pin Jig Based on Distributed Cooperative Control.`,
+  "news_samsung_title": `<strong>Grand Prize</strong> at the Samsung Heavy Industries Capstone Design Competition (Samsung Heavy Industries CEO Award)`,
+  "news_samsung_desc": `The capstone design team <strong>Pin Point</strong>, advised by MARS Lab, won the <strong>Grand Prize (Samsung Heavy Industries CEO Award)</strong> at the <strong>Samsung Heavy Industries Capstone Design Competition</strong> (Fall 2026) with its project, UWB-Based Intelligent Safety Management System.`,
+  "news_award_link": `View the project <i class="fas fa-arrow-right"></i>`
       };
       var origKO = {};
       function cacheKO() {
